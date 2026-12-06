@@ -3,7 +3,7 @@
   "$id": "https://github.com/kvl5y73/portfolio/blob/main/schemas/portfolio.schema.json",
   "title": "Ahmed Moutii Kalkhi Portfolio Content",
   "type": "object",
-  "required": ["photos", "designWork", "experience", "skills"],
+  "required": ["photos", "designWork", "experience", "skills", "projects"],
   "properties": {
     "photos": {
       "type": "array",
@@ -17,6 +17,10 @@
       "type": "array",
       "items": { "$ref": "#/$defs/experienceItem" }
     },
+    "projects": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/projectItem" }
+    },
     "skills": {
       "type": "array",
       "items": { "type": "string", "minLength": 1 }
@@ -29,6 +33,27 @@
       "properties": {
         "image": { "type": "string", "minLength": 1 },
         "title": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "projectItem": {
+      "type": "object",
+      "required": ["title", "context", "description", "features", "technologies", "repository"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "context": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "features": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "repository": { "type": "string", "format": "uri" },
+        "technologies": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
       },
       "additionalProperties": false
     },

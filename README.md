@@ -2,7 +2,7 @@
 
 Personal portfolio for Ahmed Moutii Kalkhi, a Computer Science and Multimedia student at ISITCom in Sousse, Tunisia.
 
-The site presents Ahmed's education, professional experience, technical skills, photography, design work, and contact details in a responsive Svelte interface.
+The site presents Ahmed's education, professional experience, software projects, technical skills, photography, design work, and contact details in a responsive Svelte interface.
 
 ## Built with
 
@@ -41,7 +41,7 @@ schemas/             JSON documentation for portfolio content
 
 ## Content schema
 
-The content model is documented in [`schemas/portfolio.schema.json`](schemas/portfolio.schema.json). It describes the objects used by the portfolio for photographs, design work, work experience, and skills.
+The content model is documented in [`schemas/portfolio.schema.json`](schemas/portfolio.schema.json). It describes the objects used by the portfolio for photographs, design work, work experience, software projects, and skills.
 
 ## Portfolio flow
 
@@ -52,15 +52,18 @@ flowchart LR
     Visitor[Visitor] --> Hero[Accueil]
     Hero --> About[À propos]
     Hero --> Experience[Parcours]
+    Hero --> Projects[Projets]
     Hero --> Expertise[Expertise]
     Hero --> Creations[Créations]
     Hero --> Contact[Contact]
 
+    Projects --> ProjectData[(Project data)]
     Experience --> ExperienceData[(Experience data)]
     Expertise --> Skills[(Skills data)]
     Creations --> Photos[(Portfolio images)]
 
     ExperienceData --> App[src/App.svelte]
+    ProjectData --> App
     Skills --> App
     Photos --> Public[public/portfolio]
     App --> Styles[src/app.css]

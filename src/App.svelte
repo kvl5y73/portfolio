@@ -29,6 +29,21 @@
 
   const skills = ["Laravel", "Développement web", "Bases de données", "Automatisation", "Excel", "Design graphique", "Montage vidéo"];
 
+  const projects = [
+    {
+      title: "HR Portal · Gestion des demandes de congé",
+      context: "Summer Internship Project · Mitsu Digital · Août 2026",
+      description: "Un portail qui centralise les demandes de congé des employés et leur traitement par les ressources humaines.",
+      features: [
+        "Demandes de congé et suivi du statut côté employé",
+        "Tableau de bord RH pour approuver ou refuser les demandes",
+        "Accès par rôle et enregistrement des décisions",
+      ],
+      technologies: ["PHP", "Laravel", "Blade", "Livewire", "Tailwind CSS", "SQLite"],
+      repository: "https://github.com/kvl5y73/hr-portal",
+    },
+  ];
+
   onMount(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -60,6 +75,7 @@
   <ul class="nav-links">
     <li><a href="#about" onclick={() => (menuOpen = false)}>À propos</a></li>
     <li><a href="#experience" onclick={() => (menuOpen = false)}>Parcours</a></li>
+    <li><a href="#projects" onclick={() => (menuOpen = false)}>Projets</a></li>
     <li><a href="#certs" onclick={() => (menuOpen = false)}>Expertise</a></li>
     <li><a href="#hobbies" onclick={() => (menuOpen = false)}>Créations</a></li>
     <li><a href="#contact" onclick={() => (menuOpen = false)}>Contact</a></li>
@@ -130,6 +146,30 @@
     </div>
   </section>
 
+  <section class="section projects" id="projects" aria-labelledby="projects-heading">
+    <div class="section-heading reveal"><h2 id="projects-heading">Projets</h2><i></i></div>
+    {#each projects as project (project.title)}
+      <article class="project-card reveal">
+        <div>
+          <p class="card-index project-context">{project.context}</p>
+          <h3>{project.title}</h3>
+          <p class="project-description">{project.description}</p>
+          <a class="button button-ghost project-link" href={project.repository}>
+            Voir le dépôt GitHub <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="project-details">
+          <ul class="project-features">
+            {#each project.features as feature (feature)}<li>{feature}</li>{/each}
+          </ul>
+          <ul class="project-stack" aria-label="Technologies">
+            {#each project.technologies as technology (technology)}<li>{technology}</li>{/each}
+          </ul>
+        </div>
+      </article>
+    {/each}
+  </section>
+
   <section class="section expertise" id="certs">
     <div class="section-heading reveal"><span>03</span><h2>Expertise</h2><i></i></div>
     <div class="expertise-grid">
@@ -190,3 +230,84 @@
 </main>
 
 <footer><p>Ahmed Moutii Kalkhi · <span>ISITCOM</span> · Tunis, Tunisie</p><p>© 2026 — Tous droits réservés</p></footer>
+
+
+<style>
+  .projects {
+    background: var(--dark2);
+    scroll-margin-top: 64px;
+  }
+
+  .project-card {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(28px, 5vw, 72px);
+    border: 1px solid var(--line);
+    border-top-color: var(--gold);
+    background: var(--dark);
+    padding: clamp(24px, 4vw, 52px);
+  }
+
+  .project-context {
+    margin: 0 0 16px;
+    line-height: 1.65;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .project-card h3 {
+    margin: 0 0 18px;
+    font: 400 clamp(26px, 3.6vw, 46px)/1.12 "Playfair Display", Georgia, serif;
+    letter-spacing: -.025em;
+  }
+
+  .project-description,
+  .project-features {
+    margin: 0;
+    color: var(--muted);
+    font: 14px/1.75 "Playfair Display", Georgia, serif;
+  }
+
+  .project-link {
+    display: inline-block;
+    margin-top: 24px;
+  }
+
+  .project-details {
+    align-self: center;
+  }
+
+  .project-features {
+    padding-inline-start: 1.2em;
+  }
+
+  .project-features li + li {
+    margin-top: 6px;
+  }
+
+  .project-features li::marker {
+    color: var(--gold);
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .project-stack li {
+    border: 1px solid var(--line);
+    padding: 6px 9px;
+    color: var(--cream);
+    font: 10px "DM Mono", monospace;
+  }
+
+  @media (max-width: 760px) {
+    .project-card {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
