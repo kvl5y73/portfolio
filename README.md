@@ -43,6 +43,31 @@ schemas/             JSON documentation for portfolio content
 
 The content model is documented in [`schemas/portfolio.schema.json`](schemas/portfolio.schema.json). It describes the objects used by the portfolio for photographs, design work, work experience, and skills.
 
+## Portfolio flow
+
+GitHub renders this Mermaid diagram directly in the README.
+
+```mermaid
+flowchart LR
+    Visitor[Visitor] --> Hero[Accueil]
+    Hero --> About[À propos]
+    Hero --> Experience[Parcours]
+    Hero --> Expertise[Expertise]
+    Hero --> Creations[Créations]
+    Hero --> Contact[Contact]
+
+    Experience --> ExperienceData[(Experience data)]
+    Expertise --> Skills[(Skills data)]
+    Creations --> Photos[(Portfolio images)]
+
+    ExperienceData --> App[src/App.svelte]
+    Skills --> App
+    Photos --> Public[public/portfolio]
+    App --> Styles[src/app.css]
+    Public --> Build[dist/ production build]
+    Styles --> Build
+```
+
 ## Deployment
 
 The project can be deployed to any static host that supports a Vite build. Run `npm run build` and publish the generated `dist/` directory.
